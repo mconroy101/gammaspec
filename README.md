@@ -18,30 +18,14 @@ It currently includes the following features:
 
 ## Installation
 
-Clone the repository and change into its root directory. Create and activate a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-Activate it with the command for your platform:
-
-```bash
-# macOS / Linux
-source .venv/bin/activate
-
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-```
-
-It is recommended to install the package in editable mode:
+It is recommended to install the package in editable mode, in a virtual environment:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-The fitter requires NumPy, SciPy, and `uncertainties`. Plotting requires Matplotlib. If the project defines development extras, install them with `python -m pip install -e ".[dev]"`.
+The fitter requires NumPy, SciPy, and `uncertainties`. Plotting requires Matplotlib.
 
 The package can then be imported into any Python script:
 
@@ -51,7 +35,7 @@ import gammaspec as gs
 
 ## Load and inspect a spectrum
 
-Load a MAESTRO `.Spe` file using the package's public loader:
+Load a MAESTRO `.Spe` file:
 
 ```python
 from pathlib import Path
@@ -181,7 +165,7 @@ result = fitter.fit(
 # Independent widths; one starting FWHM per peak
 result = fitter.fit(
     spectrum,
-    peak_guesses=[477.5, 510.5],
+    peak_guesses=[477.6, 511],
     bounds=(460.0, 525.0),
     model="gaussian_step_poly",
     width_mode="independent",
@@ -244,7 +228,7 @@ plt.show()
 ```
 
 
-## Export results to Polars (or Pandas if you like slow things)
+## Export results to Polars (or Pandas for legacy reasons)
 
 The fit results can then be exported to a dataframe. This can either be Polars or Pandas:
 
